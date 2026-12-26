@@ -18,7 +18,7 @@ const isSupabaseDb =
 export const pgClient =
   globalForDb.pgClient ??
   postgres(connectionString, {
-    max: 1, prepare: false,
+    max: 10, prepare: false,
     idle_timeout: 20,
     connect_timeout: 10,
     ...(isSupabaseDb ? { ssl: "require" } : {}),
